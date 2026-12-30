@@ -19,5 +19,5 @@
   {{ else }}{{ if not $p.encours }}<h2>Photos</h2><aside class="a-completer"><strong>À compléter</strong> Les photos de cette année sont à déposer dans <code>content/robots/{{ $annee }}/</code>.</aside>{{ end }}{{ end }}
   {{ with $p.videos }}<h2>Vidéos</h2><div class="galerie">{{ range . }}{{ partial "video.html" . }}{{ end }}</div>{{ end }}
   {{ $c := slice }}{{ range (where site.RegularPages "Section" "carnets").ByDate }}{{ if eq (partial "saison.html" .Date) $annee }}{{ $c = $c | append . }}{{ end }}{{ end }}
-  {{ with $c }}<h2>Les carnets de la saison</h2><ul class="liste-carnets">{{ range . }}{{ partial "carte-carnet.html" . }}{{ end }}</ul>{{ end }}
+  {{ with $c }}<details class="saison"{{ if le (len .) 10 }} open{{ end }}><summary><h2>Les carnets de la saison</h2><small>{{ len . }} carnet{{ if gt (len .) 1 }}s{{ end }}</small></summary><ul class="liste-carnets">{{ range . }}{{ partial "carte-carnet.html" . }}{{ end }}</ul></details>{{ end }}
 </article>{{ end }}

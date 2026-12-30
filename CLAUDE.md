@@ -38,6 +38,7 @@ hugo --gc --minify --printPathWarnings --destination ../website-public    # cont
 - **Vérifier les faits techniques dans le code**, pas dans les wikis, qui ont pris du retard. Dépôts : `EsialRobotik/asserv_chibios` et `EsialRobotik/Ia-Python`, souvent clonés à côté de celui-ci.
 - Ne rien inventer. Une information manquante (résultat, cote, référence, photo) se signale avec `{{< a-completer "…" >}}` ou reste vide.
 - **Ne pas réécrire les carnets** : ils sont publiés tels que leur auteur les a écrits. Les articles `archive: true` viennent de l'ancien blog ; garder leurs `aliases`, qui redirigent les anciennes adresses.
+- Les carnets de 2022 à 2026 viennent des mails de l'association. Avant de publier un carnet, retirer et signaler : codes et mots de passe, liens vers des documents partagés (Google Docs, Framadate), adresses mail, noms de mineurs. Ne pas publier les comptes rendus d'AG ni les débriefs internes sans accord.
 - Le contact public est `asso@esialrobotik.fr`. Pas d'adresse personnelle.
 
 ## Images
@@ -62,4 +63,5 @@ hugo --gc --minify --printPathWarnings --destination ../website-public    # cont
 - Le logo a des traits noirs : il lui faut un fond clair en mode sombre.
 - Menu de la documentation : groupes repliables, seul celui de la page affichée est ouvert, et **jamais de barre de défilement propre au menu**.
 - Pas de lien « Modifier cette page sur GitHub » en bas des pages : retiré à la demande de l'équipe.
+- Carnets : saisons repliables, seule la plus récente est ouverte.
 - Après un changement visuel, regarder le résultat sur ordinateur et sur téléphone (390 px), en clair et en sombre.

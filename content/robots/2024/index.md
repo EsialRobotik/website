@@ -1,7 +1,8 @@
 ---
 title: "2024"
 theme: "Farming Mars"
-classement: # par exemple "36e sur 129"
+robots: ["Mamma Princess", "2 PAMI"]
+classement: "30e sur 94"
 vignette: "z2Kv8vLp0mI" # vidéo qui illustre l'année tant qu'il n'y a pas de couverture.jpg
 playlist: https://www.youtube.com/playlist?list=PLlKFZXm2jW2f80gkmpNTrAHfKEZBHLJeu
 # nous / eux : scores. resultat : à préciser seulement si un score manque.
@@ -16,4 +17,4 @@ videos:
   - {id: "mKtpjGUJ4Wo", titre: "Série 5 contre Space RIR, second point de vue"}
 ---
 
-Une saison de jardinage sur Mars.
+Une saison de jardinage sur Mars : Mamma Princess attrape les plantes et les rempote. Deux PAMI, construites en deux semaines, vont se garer dans les bacs à fleurs. À la coupe off, la princesse remporte le départ arrêté : 1,5 mètre en 1,42 seconde.

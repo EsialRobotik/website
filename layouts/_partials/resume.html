@@ -1,7 +1,12 @@
-{{- /* Premier vrai paragraphe de texte : on saute « Coucou les lapins ». */ -}}
+{{- /* Premier vrai paragraphe de texte : on saute « Coucou les lapins ». À défaut, le début des listes. */ -}}
 {{- $r := "" -}}
 {{- range findRE `(?s)<p>.*?</p>` .Content -}}
   {{- $t := . | plainify | htmlUnescape | strings.TrimSpace -}}
   {{- if and (not $r) (gt (strings.RuneCount $t) 45) -}}{{- $r = $t -}}{{- end -}}
+{{- end -}}
+{{- if not $r -}}
+  {{- $l := slice -}}
+  {{- range first 3 (findRE `(?s)<li>.*?</li>` .Content) -}}{{- $l = $l | append (. | plainify | htmlUnescape | strings.TrimSpace) -}}{{- end -}}
+  {{- $r = delimit $l " · " -}}
 {{- end -}}
 {{- return ($r | truncate 190) -}}

@@ -17,6 +17,12 @@
     addEventListener('resize', ajuster);
   }
 
+  // Un lien vers une saison repliée l'ouvre
+  const deplier = () => { const d = document.getElementById(location.hash.slice(1)); if (d && d.matches('details')) { d.open = true; d.scrollIntoView(); } };
+  addEventListener('hashchange', deplier);
+  document.querySelectorAll('.saisons a').forEach((a) => a.addEventListener('click', () => { if (a.hash === location.hash) deplier(); }));
+  deplier();
+
   // Vidéos : le lecteur YouTube n'est chargé qu'au clic
   document.addEventListener('click', (e) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey) return;

@@ -1,15 +1,15 @@
 ---
 title: "2023"
 theme: "The Cherry on the Cake"
-robots: ["Cooking Princess", "Pucking Princess"]
+robots: ["Cooking Princess", "Puking Princess"]
 classement: # par exemple "36e sur 129"
 playlist: https://www.youtube.com/playlist?list=PLlKFZXm2jW2cSSAJsrOpq-E48bICrlEKS
 # nous / eux : scores. resultat : à préciser seulement si un score manque.
 matchs:
   - {serie: 1, adversaire: "Astro Monkeys", resultat: "Forfait", video: "l7sunBQqZnc"}
-  - {serie: 3, adversaire: "CRUBS", video: "KjzjtezvBMo"}
-  - {serie: 4, adversaire: "MIAM Robotik", video: "DsEvjyuRxXg"}
-  - {serie: 5, adversaire: "INSA Rennes", video: "4N6k_qPykKU"}
+  - {serie: 3, adversaire: "CRUBS", nous: 21, eux: 21, video: "KjzjtezvBMo"}
+  - {serie: 4, adversaire: "MIAM Robotik", nous: 36, resultat: "Victoire", video: "DsEvjyuRxXg"}
+  - {serie: 5, adversaire: "INSA Rennes", nous: 31, eux: 52, video: "4N6k_qPykKU"}
 legendes:
   costume.jpg: "Le robot dans son costume"
   couverture.jpg: "Réparation des roues codeuses"
@@ -18,4 +18,4 @@ videos:
   - {id: "ltomq8NyxtY", titre: "Test d'aspiration des cerises"}
 ---
 
-Deux robots pâtissiers, des cerises à aspirer et un courant parasite dans les roues codeuses, vaincu avec un morceau de scotch.
+Cooking Princess empile les gâteaux, Puking Princess recrache les cerises dans le panier. Deux robots pâtissiers, des cerises à aspirer et un courant parasite dans les roues codeuses, vaincu avec un morceau de scotch.

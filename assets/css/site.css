@@ -77,6 +77,15 @@ button{font:inherit;cursor:pointer}
 .resume{color:var(--pale);line-height:1.5;display:block}
 .saisons{display:flex;flex-wrap:wrap;gap:.5rem}
 .saisons a{border:2px solid var(--trait);border-radius:2rem;padding:.2rem .9rem;text-decoration:none;font-weight:600}
+.saison{border-bottom:1px solid var(--trait);scroll-margin-top:5rem}
+article>.saison{margin-top:2.5rem}
+.saison>summary{display:flex;align-items:center;gap:1rem;padding:1rem .3rem;cursor:pointer;list-style:none}
+.saison>summary::-webkit-details-marker{display:none}
+.saison>summary h2{margin:0}
+.saison>summary small{margin-left:auto;color:var(--pale);font-size:1rem;white-space:nowrap}
+.saison>summary::after{content:"";flex:none;width:.6rem;height:.6rem;border:solid var(--pale);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s}
+.saison[open]>summary::after{transform:rotate(45deg)}
+.saison>summary:hover{background:var(--fond2)}
 .theme{color:var(--lien);font-weight:600;text-decoration:none}
 h1 .theme{display:block;font-size:.5em;margin-top:.3em;letter-spacing:0}
 
