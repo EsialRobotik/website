@@ -14,9 +14,11 @@ L'ESIAL était l'école d'ingénieurs en informatique de Nancy, devenue TELECOM 
 
 ## Pourquoi des lapins roses ?
 
-C'est notre mascotte. Elle est sur le logo, sur nos tee-shirts et sur nos têtes : à la coupe, cherchez les oreilles.
+L'histoire remonte à bien des années, quand EsialRobotik était encore l'équipe de l'école ESIAL. Des mascottes commençaient à apparaître à la coupe, et l'équipe a voulu la sienne.
 
-{{< a-completer "L'histoire du lapin, racontée par l'équipe." >}}
+La mère d'un des membres a proposé d'en fabriquer une avec ce qu'elle avait sous la main : du tissu rose et de la simili fourrure blanche. Il en est sorti un costume de lapin rose.
+
+Le lapin est devenu notre mascotte, et le rose notre couleur. Il est aujourd'hui sur le logo, sur nos tee-shirts et sur nos têtes : à la coupe, cherchez les oreilles.
 
 ## Ce que nous partageons
 
