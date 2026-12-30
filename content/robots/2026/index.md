@@ -3,6 +3,7 @@ title: "2026"
 theme: "Winter is Coming"
 robots: ["Hippo Princess", "5 PAMI"]
 classement: "24e sur 108"
+points: 362
 vignette: "hB3AnEuJiu0" # vidéo qui illustre l'année tant qu'il n'y a pas de couverture.jpg
 playlist: https://www.youtube.com/playlist?list=PLlKFZXm2jW2cCwft0PEpZuHMYj9GVbcAu
 # nous / eux : scores. resultat : à préciser seulement si un score manque.

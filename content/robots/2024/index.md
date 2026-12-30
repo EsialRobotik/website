@@ -3,6 +3,7 @@ title: "2024"
 theme: "Farming Mars"
 robots: ["Mamma Princess", "2 PAMI"]
 classement: "30e sur 94"
+points: 242
 vignette: "z2Kv8vLp0mI" # vidéo qui illustre l'année tant qu'il n'y a pas de couverture.jpg
 playlist: https://www.youtube.com/playlist?list=PLlKFZXm2jW2f80gkmpNTrAHfKEZBHLJeu
 # nous / eux : scores. resultat : à préciser seulement si un score manque.

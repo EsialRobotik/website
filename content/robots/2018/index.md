@@ -2,16 +2,16 @@
 title: "2018"
 theme: "Robot Cities"
 robots: ["ElasticPrincess"]
-classement: "19e"
+classement: "19e sur 133"
 points: 571
 playlist: https://www.youtube.com/playlist?list=PLlKFZXm2jW2cs_UlkzpRUeMENq_HSrE1H
 # nous / eux : scores. resultat : à préciser seulement si un score manque.
 matchs:
-  - {serie: 1, adversaire: "Unitec UTBM", resultat: "Victoire", video: "o4pHnKuy2SA"}
-  - {serie: 2, adversaire: "GEII Toulon", resultat: "Victoire", video: "cFLQcPBqvAc"}
+  - {serie: 1, adversaire: "Unitec UTBM", nous: 60, eux: 45, video: "o4pHnKuy2SA"}
+  - {serie: 2, adversaire: "GEII Toulon", nous: 115, eux: 49, video: "cFLQcPBqvAc"}
   - {serie: 3, adversaire: "Minotaure", nous: 181, eux: 176, video: "JFnEmsiApK4"}
   - {serie: 4, adversaire: "LPO Les Lombards", nous: 45, eux: 47, video: "RrghnT_pjnE"}
-  - {serie: 5, adversaire: "INSTA UPMC", resultat: "Victoire", video: "iLjA2IIQCQc"}
+  - {serie: 5, adversaire: "INSTA UPMC", nous: 170, eux: 65, video: "iLjA2IIQCQc"}
 legendes:
   couverture.jpg: "ElasticPrincess et ses supporters"
   modele-3d-de-face.png: "Modèle 3D, vue de face"

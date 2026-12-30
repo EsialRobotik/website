@@ -1,17 +1,17 @@
 ---
 title: "2019"
 theme: "Atom Factory"
-robots: ["Princesse"]
+robots: ["VacuumPrincess"]
 classement: "36e sur 129"
 points: 437
 playlist: https://www.youtube.com/playlist?list=PLlKFZXm2jW2eAEvAaNfuTxSiwi1TVeXNm
 # nous / eux : scores. resultat : à préciser seulement si un score manque.
 matchs:
   - {serie: 1, adversaire: "Cybernétique en Sud", nous: 50, eux: 96, video: "PW2eW-UHGgA"}
-  - {serie: 2, adversaire: "ENAC Robotique", nous: 70, resultat: "Victoire", video: "-kq7iYChV90"}
+  - {serie: 2, adversaire: "ENAC Robotique", nous: 70, eux: 54, video: "-kq7iYChV90"}
   - {serie: 3, adversaire: "Cybernétique en Nord 2", nous: 30, eux: 244, video: "UmJ4rUfEwjo"}
   - {serie: 4, adversaire: "PilouBot", nous: 230, eux: 76, video: "TLGpOwb9bMY"}
-  - {serie: 5, adversaire: "Omybot", nous: 57, resultat: "Défaite", video: "_3bIG4djisg"}
+  - {serie: 5, adversaire: "Omybot", nous: 57, eux: 150, video: "_3bIG4djisg"}
 legendes:
   couverture.jpg: "La Princesse et ses deux bras ventouses"
   princesse-de-dos.jpg: "La Princesse, vue de dos"
