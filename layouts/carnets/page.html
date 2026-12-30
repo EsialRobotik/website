@@ -1,0 +1,7 @@
+{{ define "main" }}{{ $s := partial "saison.html" .Date }}<article class="etroit texte carnet">
+  <p class="fil"><a href="{{ .Parent.RelPermalink }}">Carnets de bord</a>{{ with site.GetPage (printf "/robots/%d" $s) }} · <a href="{{ .RelPermalink }}">Saison {{ $s }}, {{ .Params.theme }}</a>{{ end }}</p>
+  <h1>{{ partial "titre.html" . }}</h1>
+  {{ if .Title }}<p class="date"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" .Date }}</time>{{ if .Params.archive }} · Archive de l'ancien blog{{ end }}</p>{{ end }}
+  {{ partial "rubriques.html" .Content | safeHTML }}
+  {{ $f := .Parent.RegularPages.ByDate }}<nav class="suite" aria-label="Carnet précédent et suivant">{{ with $f.Next . }}<a rel="prev" href="{{ .RelPermalink }}"><small>Avant</small>{{ partial "titre.html" . }}</a>{{ end }}{{ with $f.Prev . }}<a class="droite" rel="next" href="{{ .RelPermalink }}"><small>Après</small>{{ partial "titre.html" . }}</a>{{ end }}</nav>
+</article>{{ end }}

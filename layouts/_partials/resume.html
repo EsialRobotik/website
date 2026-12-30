@@ -1,0 +1,7 @@
+{{- /* Premier vrai paragraphe de texte : on saute « Coucou les lapins ». */ -}}
+{{- $r := "" -}}
+{{- range findRE `(?s)<p>.*?</p>` .Content -}}
+  {{- $t := . | plainify | htmlUnescape | strings.TrimSpace -}}
+  {{- if and (not $r) (gt (strings.RuneCount $t) 45) -}}{{- $r = $t -}}{{- end -}}
+{{- end -}}
+{{- return ($r | truncate 190) -}}

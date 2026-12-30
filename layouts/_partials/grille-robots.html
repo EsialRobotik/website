@@ -1,0 +1,4 @@
+<div class="grille-robots">{{ range . }}<a class="robot" href="{{ .RelPermalink }}">
+  <div class="robot-image">{{ with partial "couverture.html" . }}{{ $v := .Fill "560x420 webp" }}<img src="{{ $v.RelPermalink }}" alt="" width="560" height="420" loading="lazy">{{ else }}<img class="vide" src="{{ "logo.svg" | relURL }}" alt="" loading="lazy">{{ end }}</div>
+  <h3>{{ .Title }}</h3><p>{{ .Params.theme }}{{ with .Params.classement }}<br><strong>{{ . }}</strong>{{ end }}{{ if .Params.encours }}<br><strong>Saison en cours</strong>{{ end }}</p></a>{{ end }}
+</div>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{- $titre := partial "titre.html" . }}
+  <title>{{ if .IsHome }}{{ site.Title }} · Coupe de France de Robotique{{ else }}{{ $titre }} · {{ site.Title }}{{ end }}</title>
+  {{- $desc := .Description | default (partial "resume.html" .) | default site.Params.description }}
+  <meta name="description" content="{{ $desc }}">
+  <meta property="og:title" content="{{ $titre }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:image" content="{{ "partage.png" | absURL }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" type="image/png" href="{{ "favicon.png" | relURL }}">
+  {{- with .OutputFormats.Get "rss" }}
+  <link rel="alternate" type="application/rss+xml" title="{{ $titre }}" href="{{ .RelPermalink }}">
+  {{- end }}
+  {{- $css := resources.Get "css/site.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  {{- $js := resources.Get "js/site.js" | minify | fingerprint }}
+  <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <header class="entete">
+    <div class="large entete-ligne">
+      <a class="marque" href="{{ site.Home.RelPermalink }}"><img src="{{ "logo.svg" | relURL }}" alt="" width="62" height="40"><span>ESIAL <b>Robotik</b></span></a>
+      <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" class="menu" aria-label="Menu principal">
+        {{- $ici := . }}
+        {{- range site.Menus.main }}
+        <a href="{{ .URL }}"{{ if or (eq $ici .Page) ($ici.IsDescendant .Page) }} aria-current="true"{{ end }}>{{ .Name }}</a>
+        {{- end }}
+        <button class="bouton-recherche" type="button" data-index="{{ "index.json" | relURL }}">Rechercher</button>
+      </nav>
+    </div>
+  </header>
+  <main id="contenu">{{ block "main" . }}{{ end }}</main>
+  <footer class="pied">
+    <div class="large pied-ligne">
+      <p><strong>ESIAL Robotik</strong><br>Des robots roses à la Coupe de France de Robotique depuis 2016.</p>
+      <p><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a><br><a href="{{ site.Params.github }}">GitHub</a> · <a href="{{ site.Params.discord }}">Discord de la coupe</a>{{ with site.GetPage "/carnets" }}{{ with .OutputFormats.Get "rss" }} · <a href="{{ .RelPermalink }}">Flux RSS des carnets</a>{{ end }}{{ end }}</p>
+    </div>
+  </footer>
+  <dialog class="recherche" aria-label="Rechercher dans le site">
+    <form method="dialog"><label for="q">Rechercher</label><input id="q" type="search" autocomplete="off" placeholder="odométrie, ventouse, PAMI…"><button>Fermer</button></form>
+    <div class="resultats" aria-live="polite"></div>
+  </dialog>
+  <dialog class="visionneuse" aria-label="Photo agrandie"><form method="dialog"><button>Fermer</button></form><img alt=""><p></p></dialog>
+</body>
+</html>

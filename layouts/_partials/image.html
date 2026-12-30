@@ -1,0 +1,9 @@
+{{- /* Image redimensionnée, cliquable. Paramètres : img, alt, legende, largeur. */ -}}
+{{- $i := .img -}}{{- $l := .largeur | default 1400 -}}
+{{- $grand := $i -}}{{- $petit := $i -}}
+{{- if ne $i.MediaType.SubType "svg" -}}
+  {{- if gt $i.Width 1800 -}}{{- $grand = $i.Resize "1800x webp" -}}{{- end -}}
+  {{- if gt $i.Width $l -}}{{- $petit = $i.Resize (printf "%dx webp" $l) -}}{{- end -}}
+{{- end -}}
+<a class="photo" href="{{ $grand.RelPermalink }}" data-legende="{{ .legende | default .alt }}"><img src="{{ $petit.RelPermalink }}" alt="{{ .alt }}" loading="lazy"{{ if ne $i.MediaType.SubType "svg" }} width="{{ $petit.Width }}" height="{{ $petit.Height }}"{{ end }}></a>
+{{- /**/ -}}

@@ -1,0 +1,4 @@
+<li><a class="ligne-carnet" href="{{ .RelPermalink }}">
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" .Date }}</time>
+  <span>{{ with .Title }}<strong>{{ . }}</strong>{{ end }}<span class="resume">{{ partial "resume.html" . }}</span></span>
+</a></li>

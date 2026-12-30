@@ -1,0 +1,3 @@
+{{- /* La saison N va de septembre N-1 à août N. */ -}}
+{{- $a := .Year -}}{{- if ge (int .Month) 9 -}}{{- $a = add $a 1 -}}{{- end -}}
+{{- return $a -}}

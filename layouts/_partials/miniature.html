@@ -1,0 +1,6 @@
+{{- /* Copie la miniature d'une vidéo YouTube dans le site, à la génération. */ -}}
+{{- $m := "" -}}
+{{- with try (resources.GetRemote (printf "https://i.ytimg.com/vi/%s/hqdefault.jpg" .)) -}}
+  {{- with .Err }}{{ warnf "Miniature YouTube indisponible : %s" . }}{{ else with .Value }}{{ $m = . }}{{ end -}}
+{{- end -}}
+{{- return $m -}}

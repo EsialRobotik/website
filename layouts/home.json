@@ -1,0 +1,6 @@
+{{- $r := slice -}}
+{{- range where site.RegularPages "Section" "ne" "" -}}
+  {{- $r = $r | append (dict "t" (partial "titre.html" .) "s" .Section "u" .RelPermalink "x" (.Content | plainify | htmlUnescape | strings.TrimSpace | truncate 9000)) -}}
+{{- end -}}
+{{- range (site.GetPage "/docs").Sections -}}{{- $r = $r | append (dict "t" .Title "s" "docs" "u" .RelPermalink "x" (.Content | plainify | htmlUnescape | strings.TrimSpace)) -}}{{- end -}}
+{{- $r | jsonify -}}

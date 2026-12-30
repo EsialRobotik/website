@@ -1,0 +1,6 @@
+{{- /* Aucun appel à YouTube avant le clic : la miniature est copiée dans le site à la génération. */ -}}
+{{- $vignette := "" -}}{{- with partial "miniature.html" .id }}{{ $vignette = .Fill "480x270 webp Center" }}{{ end -}}
+<figure class="video">
+  <a href="https://www.youtube.com/watch?v={{ .id }}" data-video="{{ .id }}">{{ with $vignette }}<img src="{{ .RelPermalink }}" alt="" width="480" height="270" loading="lazy">{{ end }}<span class="lecture" aria-hidden="true"></span><span class="cache">Lire la vidéo{{ with .titre }} : {{ . }}{{ end }}</span></a>
+  {{- with .titre }}<figcaption>{{ . }}</figcaption>{{ end -}}
+</figure>

@@ -1,0 +1,4 @@
+{{ define "main" }}<div class="large bloc"><h1>{{ .Title }}</h1><div class="chapo">{{ .Content }}</div>
+{{ $saisons := dict }}{{ $ordre := slice }}{{ range .RegularPages.ByDate.Reverse }}{{ $s := string (partial "saison.html" .Date) }}{{ if not (isset $saisons $s) }}{{ $ordre = $ordre | append $s }}{{ end }}{{ $saisons = merge $saisons (dict $s ((index $saisons $s | default slice) | append .)) }}{{ end }}
+<nav class="saisons" aria-label="Saisons">{{ range $ordre }}<a href="#saison-{{ . }}">{{ . }}</a>{{ end }}</nav>
+{{ range $s := $ordre }}<section id="saison-{{ $s }}"><h2>Saison {{ $s }}{{ with site.GetPage (printf "/robots/%s" $s) }} <a class="theme" href="{{ .RelPermalink }}">{{ .Params.theme }}</a>{{ end }}</h2><ul class="liste-carnets">{{ range index $saisons $s }}{{ partial "carte-carnet.html" . }}{{ end }}</ul></section>{{ end }}</div>{{ end }}

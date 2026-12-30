@@ -1,0 +1,4 @@
+{{- $img := .PageInner.Resources.Get .Destination -}}
+{{- if not $img -}}{{- errorf "Image introuvable : %q dans %s" .Destination .PageInner.File.Path -}}{{- else -}}
+<figure>{{ partial "image.html" (dict "img" $img "alt" .PlainText "legende" .Title) }}{{ with .Title }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>
+{{- end -}}

@@ -1,0 +1,2 @@
+{{- /* Un guillemet français ne se sépare pas de son mot. */ -}}
+{{- return (replace (replace . "« " "« ") " »" " »" | safeHTML) -}}

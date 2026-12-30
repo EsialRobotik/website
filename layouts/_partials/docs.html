@@ -1,0 +1,21 @@
+{{- $ici := . -}}{{- $racine := site.GetPage "/docs" -}}
+<div class="large docs">
+  <details class="docs-menu" open><summary>Sommaire de la documentation</summary><nav aria-label="Documentation">
+    {{- range $racine.Pages.ByWeight }}
+      {{- if .IsSection }}
+      {{- /* Seul le groupe de la page affichée est déplié. */}}
+      <details class="docs-groupe"{{ if or (eq . $ici) ($ici.IsDescendant .) }} open{{ end }}><summary>{{ .LinkTitle }}</summary>
+        <ul><li><a href="{{ .RelPermalink }}"{{ if eq . $ici }} aria-current="page"{{ end }}>Présentation</a></li>
+        {{- range .RegularPages.ByWeight }}<li><a href="{{ .RelPermalink }}"{{ if eq . $ici }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a></li>{{ end }}</ul></details>
+      {{- else }}<a class="docs-seul" href="{{ .RelPermalink }}"{{ if eq . $ici }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>{{ end }}
+    {{- end }}
+  </nav></details>
+  <article class="texte">
+    {{- if ne .Parent $racine }}{{ with .Parent }}{{ if ne .Kind "home" }}<p class="fil"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></p>{{ end }}{{ end }}{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{- if and .IsPage (gt (len (findRE `<h2` .Content)) 2) }}<details class="sur-page"><summary>Sur cette page</summary>{{ .TableOfContents }}</details>{{ end }}
+    {{ partial "typo.html" .Content }}
+    {{- if .IsSection }}{{ with (cond (eq . $racine) .Sections.ByWeight .RegularPages.ByWeight) }}<div class="cartes">{{ range . }}<a class="carte" href="{{ .RelPermalink }}"><h3>{{ .Title }}</h3><p>{{ .Description }}</p></a>{{ end }}</div>{{ end }}{{ end }}
+    {{- if .IsPage }}{{ $f := .CurrentSection.RegularPages.ByWeight }}{{ if gt (len $f) 1 }}<nav class="suite" aria-label="Page précédente et suivante">{{ with $f.Next . }}<a rel="prev" href="{{ .RelPermalink }}"><small>Précédent</small>{{ .LinkTitle }}</a>{{ end }}{{ with $f.Prev . }}<a class="droite" rel="next" href="{{ .RelPermalink }}"><small>Suivant</small>{{ .LinkTitle }}</a>{{ end }}</nav>{{ end }}{{ end }}
+  </article>
+</div>

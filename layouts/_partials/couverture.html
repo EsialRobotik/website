@@ -1,0 +1,5 @@
+{{- /* couverture.*, sinon une vidéo de l'année (paramètre vignette), sinon la première photo. */ -}}
+{{- $r := .Resources.GetMatch "couverture.*" -}}
+{{- if not $r -}}{{- with .Params.vignette -}}{{- with partial "miniature.html" . -}}{{- $r = .Crop "480x270 Center" -}}{{- end -}}{{- end -}}{{- end -}}
+{{- if not $r -}}{{- with .Resources.ByType "image" -}}{{- $r = index . 0 -}}{{- end -}}{{- end -}}
+{{- return $r -}}

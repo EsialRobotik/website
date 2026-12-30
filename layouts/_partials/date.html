@@ -1,0 +1,2 @@
+{{- $d := time.Format ":date_long" . -}}
+{{- return (replaceRE `^1 ` "1er " $d) -}}

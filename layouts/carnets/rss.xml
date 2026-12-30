@@ -1,0 +1,6 @@
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>" | safeHTML }}
+<rss version="2.0"><channel><title>Carnets de bord d'ESIAL Robotik</title><link>{{ .Permalink }}</link><description>{{ .Description }}</description><language>fr</language>
+{{- range first 20 .RegularPages.ByDate.Reverse }}
+<item><title>{{ partial "titre.html" . }}</title><link>{{ .Permalink }}</link><guid>{{ .Permalink }}</guid><pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate><description>{{ partial "resume.html" . }}</description></item>
+{{- end }}
+</channel></rss>

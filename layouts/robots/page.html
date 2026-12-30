@@ -1,0 +1,23 @@
+{{ define "main" }}{{ $p := .Params }}{{ $annee := int .Title }}{{ $images := .Resources.ByType "image" }}{{ with .Resources.GetMatch "couverture.*" }}{{ $images = slice . | append (where $images "Name" "ne" .Name) }}{{ end }}
+<article class="large bloc">
+  <p class="fil"><a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a></p>
+  <h1>{{ .Title }} <span class="theme">{{ $p.theme }}</span></h1>
+  <dl class="fiche">
+    {{ with $p.robots }}<div><dt>{{ if gt (len .) 1 }}Robots{{ else }}Robot{{ end }}</dt><dd>{{ delimit . ", " " et " }}</dd></div>{{ end }}
+    {{ if not $p.encours }}<div><dt>Classement</dt><dd>{{ $p.classement | default "À compléter" }}</dd></div>{{ end }}
+    {{ with $p.points }}<div><dt>Points</dt><dd>{{ . }}</dd></div>{{ end }}
+    {{ with $p.prix }}<div><dt>Prix</dt><dd>{{ . }}</dd></div>{{ end }}
+    {{ with $p.dates }}<div><dt>Dates</dt><dd>{{ . }}</dd></div>{{ end }}
+  </dl>
+  <div class="texte">{{ partial "typo.html" .Content }}</div>
+  {{ with $p.playlist }}<p><a class="bouton" href="{{ . }}">Toutes les vidéos {{ $annee }} sur YouTube</a></p>{{ end }}
+  {{ with $p.matchs }}<h2>Les matchs</h2><div class="defile"><table class="matchs"><thead><tr><th scope="col">Série</th><th scope="col">Adversaire</th><th scope="col">Score</th><th scope="col">Résultat</th><th scope="col">Vidéo</th></tr></thead><tbody>
+  {{ range . }}{{ $r := .resultat | default "" }}{{ if and (not $r) (isset . "eux") }}{{ $r = cond (gt .nous .eux) "Victoire" (cond (lt .nous .eux) "Défaite" "Égalité") }}{{ end }}
+  <tr><td>{{ .serie }}</td><td>{{ .adversaire | default "À compléter" }}</td><td>{{ if isset . "eux" }}{{ .nous }} – {{ .eux }}{{ else if isset . "nous" }}{{ .nous }} points{{ else }}<span class="pale">non noté</span>{{ end }}</td><td>{{ with $r }}<span class="resultat {{ . | anchorize }}">{{ . }}</span>{{ end }}</td><td>{{ with .video }}<a href="https://www.youtube.com/watch?v={{ . }}">Revoir</a>{{ end }}</td></tr>{{ end }}
+  </tbody></table></div>{{ end }}
+  {{ with $images }}<h2>Photos</h2><div class="galerie">{{ range . }}{{ $leg := index ($p.legendes | default dict) .Name | default (humanize (replace (path.BaseName .Name) "-" " ")) }}<figure>{{ partial "image.html" (dict "img" . "alt" $leg "largeur" 640) }}<figcaption>{{ $leg }}</figcaption></figure>{{ end }}</div>
+  {{ else }}{{ if not $p.encours }}<h2>Photos</h2><aside class="a-completer"><strong>À compléter</strong> Les photos de cette année sont à déposer dans <code>content/robots/{{ $annee }}/</code>.</aside>{{ end }}{{ end }}
+  {{ with $p.videos }}<h2>Vidéos</h2><div class="galerie">{{ range . }}{{ partial "video.html" . }}{{ end }}</div>{{ end }}
+  {{ $c := slice }}{{ range (where site.RegularPages "Section" "carnets").ByDate }}{{ if eq (partial "saison.html" .Date) $annee }}{{ $c = $c | append . }}{{ end }}{{ end }}
+  {{ with $c }}<h2>Les carnets de la saison</h2><ul class="liste-carnets">{{ range . }}{{ partial "carte-carnet.html" . }}{{ end }}</ul>{{ end }}
+</article>{{ end }}

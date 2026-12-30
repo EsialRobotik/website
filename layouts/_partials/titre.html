@@ -1,0 +1,4 @@
+{{- /* Un carnet sans titre s'appelle « Carnet du 27 décembre 2026 ». */ -}}
+{{- $t := .Title | default "" -}}
+{{- if and (not $t) (eq .Section "carnets") .IsPage -}}{{- $t = printf "Carnet du %s" (partial "date.html" .Date) -}}{{- end -}}
+{{- return ($t | default site.Title) -}}

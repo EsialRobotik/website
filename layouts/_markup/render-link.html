@@ -1,0 +1,16 @@
+{{- $d := .Destination -}}{{- $t := .Text -}}{{- $u := urls.Parse $d -}}
+{{- if $u.IsAbs -}}
+  {{- /* Une adresse collée telle quelle reçoit un nom lisible. */ -}}
+  {{- if eq (plainify .Text | htmlUnescape) $d -}}
+    {{- $c := findRESubmatch `github\.com/[^/]+/([^/]+)/commit/([0-9a-f]{7})` $d -}}
+    {{- if in $u.Host "onshape.com" -}}{{- $t = "Voir le modèle 3D sur Onshape" -}}
+    {{- else if $c -}}{{- $t = printf "Voir le code (%s, %s)" (index $c 0 1) (index $c 0 2) -}}
+    {{- else if hasPrefix $u.Scheme "http" -}}{{- $t = printf "%s%s" (strings.TrimPrefix "www." $u.Host) (strings.TrimSuffix "/" $u.Path) | truncate 60 -}}{{- end -}}
+  {{- end -}}
+{{- else if and $u.Path (not (hasPrefix $d "#")) -}}
+  {{- with .PageInner.GetPage $u.Path -}}{{- $d = .RelPermalink -}}{{- with $u.Fragment }}{{ $d = printf "%s#%s" $d . }}{{ end -}}
+  {{- else with .PageInner.Resources.Get $u.Path -}}{{- $d = .RelPermalink -}}
+  {{- else -}}{{- errorf "Lien cassé : %q dans %s" $d .PageInner.File.Path -}}{{- end -}}
+{{- end -}}
+<a href="{{ $d | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ $t }}</a>
+{{- /**/ -}}

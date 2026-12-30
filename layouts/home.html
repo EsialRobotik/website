@@ -1,0 +1,18 @@
+{{ define "main" }}
+<section class="hero"><div class="large hero-grille">
+  <div><h1>{{ .Params.accroche }}</h1>
+  <div class="chapo">{{ .Content }}</div>
+  <p class="actions"><a class="bouton" href="{{ (site.GetPage "/docs").RelPermalink }}">Lire la documentation</a> <a class="bouton clair" href="{{ (site.GetPage "/robots").RelPermalink }}">Voir nos robots</a></p></div>
+  <img src="{{ "logo.svg" | relURL }}" alt="Logo d'ESIAL Robotik : un robot dont la tête est un lapin rose" width="512" height="330">
+</div></section>
+<section class="large bloc"><h2>Nos briques à réutiliser</h2>
+  <div class="cartes">{{ range (site.GetPage "/docs").Sections.ByWeight }}<a class="carte" href="{{ .RelPermalink }}"><h3>{{ .Title }}</h3><p>{{ .Description }}</p></a>{{ end }}</div>
+</section>
+<section class="bande"><div class="large bloc"><h2>Les derniers carnets de bord</h2>
+  <ul class="liste-carnets">{{ range first 4 (where site.RegularPages "Section" "carnets").ByDate.Reverse }}{{ partial "carte-carnet.html" . }}{{ end }}</ul>
+  <p><a href="{{ (site.GetPage "/carnets").RelPermalink }}">Tous les carnets</a></p></div>
+</section>
+<section class="large bloc"><h2>Une princesse par an</h2>{{ partial "grille-robots.html" (first 4 (where (site.GetPage "/robots").RegularPages.ByTitle.Reverse "Params.encours" "ne" true)) }}
+  <p><a href="{{ (site.GetPage "/robots").RelPermalink }}">Toutes les années</a></p>
+</section>
+{{ end }}
